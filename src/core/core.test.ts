@@ -161,8 +161,8 @@ test('6 & 8 & 9. 蓝筹 03 与 04 收益、收益差、周回撤及指数动态�
   assert.ok(Math.abs(a1.spread! - 0.01) < 1e-9);
   assert.ok(Math.abs(a1.benchmark.maxWeeklyDrawdown! - (1 - 1.01 / 1.02)) < 1e-9);
   assert.ok(Math.abs(a1.compared.maxWeeklyDrawdown! - (1 - 1.015 / 1.025)) < 1e-9);
-  assert.equal(formatPercent(a1.benchmark.cumulativeReturn, { signed: true }), '+3.00%');
-  assert.equal(formatSpreadPP(a1.spread), '+1.00 个百分点');
+  assert.equal(formatPercent(a1.benchmark.cumulativeReturn, { signed: true }), '+3.0%');
+  assert.equal(formatSpreadPP(a1.spread), '+1.0 个百分点');
 
   const b2 = JSON.parse(R2_TEXT) as BacktestBundle;
   const blue2 = b2.comparisons.find((c) => c.id === 'demo-blue-comparison')!;
@@ -182,10 +182,12 @@ test('6 & 8 & 9. 蓝筹 03 与 04 收益、收益差、周回撤及指数动态�
   assert.equal(a2WithIdx.compared.ownLatestDate, '2026-11-27');
   assert.ok(a2WithIdx.benchmark.firstMissingReason?.includes('指数本周尚未发布'));
 
-  // Quick presets generation
+  // Quick presets generation uses real series names
   const presets = buildQuickPresets(blue2);
   assert.ok(presets.length >= 3);
-  assert.equal(presets[0].label, '采用 vs 送筛');
+  assert.equal(presets[0].label, '采用名单等权 vs 送筛名单等权');
+  assert.equal(presets[0].benchmarkId, 'demo-blue-submitted');
+  assert.equal(presets[0].comparedId, 'demo-blue-adopted');
 });
 
 test('7 & 10. 中间完整周缺口在缺口前停止；仅基点时显示无可比周', () => {
@@ -274,4 +276,113 @@ test('12 & 13. 存储失败回滚保护；备份导出与受保护原地恢复',
   assert.equal(freshCheck.ok, true);
   assert.equal(freshCheck.kind, 'backup');
   assert.equal(freshCheck.status, 'restore_new');
+});
+
+test('14. 回归测试（验收#3）：default_series_ids 放指数时绝不误标“采用 vs 送筛”且不重项', () => {
+  const b2 = JSON.parse(R2_TEXT) as BacktestBundle;
+  const reordered: ComparisonItem = JSON.parse(JSON.stringify(b2.comparisons[0]));
+  reordered.default_series_ids = ['demo-blue-market', 'demo-blue-adopted'];
+
+  const presets = buildQuickPresets(reordered);
+  assert.equal(presets[0].benchmarkId, 'demo-blue-market');
+  assert.equal(presets[0].comparedId, 'demo-blue-adopted');
+  assert.equal(presets[0].label, '采用名单等权 vs 演示全收益指数');
+  assert.ok(!presets.some((p) => p.label === '采用 vs 送筛'));
+
+  // Ensure no duplicate (comparedId, benchmarkId) pairs
+  const keys = presets.map((p) => `${p.comparedId}::${p.benchmarkId}::${p.referenceId ?? ''}`);
+  assert.equal(new Set(keys).size, keys.length);
+});
+
+test('15. 回归测试（验收#4）：检测同系列实质方法变更，并与纯补充说明修改区分', async () => {
+  const store = createMemoryStore();
+  const r2 = validateImportPayload(R2_TEXT, new Map(), new Map());
+  assert.equal(r2.ok, true);
+  assert.equal(r2.kind, 'bundle');
+  await store.saveBundleUpdate(r2.bundle, r2.contentHash);
+  const snap = await store.loadAll();
+
+  // Case A: Substantive method change (initial_stock_ratio + weight_rule)
+  const r3Substantive = JSON.parse(R2_TEXT) as BacktestBundle;
+  r3Substantive.revision = 3;
+  r3Substantive.bundle_id = 'demo-mobile-r3-method';
+  r3Substantive.comparisons[0].series[1].method.initial_stock_ratio = 1;
+  r3Substantive.comparisons[0].series[1].method.weight_rule = '改为市值加权';
+
+  const checkSub = validateImportPayload(
+    JSON.stringify(r3Substantive),
+    toDatasetMap(snap.datasets),
+    toNotesMap(snap.notes)
+  );
+  assert.equal(checkSub.ok, true);
+  assert.equal(checkSub.kind, 'bundle');
+  assert.equal(checkSub.status, 'update');
+  assert.equal(checkSub.diff.methodChanges.length, 1);
+  assert.equal(checkSub.diff.methodChanges[0].seriesId, 'demo-blue-adopted');
+  assert.deepEqual(checkSub.diff.methodChanges[0].changedFields, ['初始股票比例', '权重规则']);
+  assert.equal(checkSub.diff.methodNoteOnlyChangesCount, 0);
+
+  // Case B: Note-only wording change should NOT trigger substantive methodChanges
+  const r3NoteOnly = JSON.parse(R2_TEXT) as BacktestBundle;
+  r3NoteOnly.revision = 3;
+  r3NoteOnly.bundle_id = 'demo-mobile-r3-note';
+  r3NoteOnly.comparisons[0].series[1].method.note = '仅微调说明文案，规则不变';
+
+  const checkNote = validateImportPayload(
+    JSON.stringify(r3NoteOnly),
+    toDatasetMap(snap.datasets),
+    toNotesMap(snap.notes)
+  );
+  assert.equal(checkNote.ok, true);
+  assert.equal(checkNote.kind, 'bundle');
+  assert.equal(checkNote.diff.methodChanges.length, 0);
+  assert.equal(checkNote.diff.methodNoteOnlyChangesCount, 1);
+});
+
+test('16. 回归测试（验收#5）：不同数据集恢复同名备注 ID 互不覆盖，删除按数据集隔离', async () => {
+  const store = createMemoryStore();
+  const backupA = JSON.parse(BACKUP_TEXT);
+  backupA.bundle.dataset_id = 'dataset-alpha';
+  backupA.local_notes[0].dataset_id = 'dataset-alpha';
+  backupA.local_notes[0].id = 'shared-note-id';
+  backupA.local_notes[0].text = '数据集 A 的备注';
+
+  const backupB = JSON.parse(BACKUP_TEXT);
+  backupB.bundle.dataset_id = 'dataset-beta';
+  backupB.local_notes[0].dataset_id = 'dataset-beta';
+  backupB.local_notes[0].id = 'shared-note-id';
+  backupB.local_notes[0].text = '数据集 B 的备注';
+
+  const checkA = validateImportPayload(JSON.stringify(backupA), new Map(), new Map());
+  assert.equal(checkA.ok, true);
+  assert.equal(checkA.kind, 'backup');
+  await store.restoreBackup(checkA.backup, checkA.contentHash);
+
+  const snapA = await store.loadAll();
+  const checkB = validateImportPayload(
+    JSON.stringify(backupB),
+    toDatasetMap(snapA.datasets),
+    toNotesMap(snapA.notes)
+  );
+  assert.equal(checkB.ok, true);
+  assert.equal(checkB.kind, 'backup');
+  await store.restoreBackup(checkB.backup, checkB.contentHash);
+
+  const snapBoth = await store.loadAll();
+  assert.equal(snapBoth.datasets.length, 2);
+  assert.equal(snapBoth.notes.length, 2);
+  assert.equal(
+    snapBoth.notes.find((n) => n.dataset_id === 'dataset-alpha')?.text,
+    '数据集 A 的备注'
+  );
+  assert.equal(
+    snapBoth.notes.find((n) => n.dataset_id === 'dataset-beta')?.text,
+    '数据集 B 的备注'
+  );
+
+  // Deleting shared-note-id in dataset-alpha must NOT delete dataset-beta's note
+  await store.deleteNote('dataset-alpha', 'shared-note-id');
+  const snapAfterDelete = await store.loadAll();
+  assert.equal(snapAfterDelete.notes.length, 1);
+  assert.equal(snapAfterDelete.notes[0].dataset_id, 'dataset-beta');
 });

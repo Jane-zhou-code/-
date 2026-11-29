@@ -173,6 +173,13 @@ export interface StoredDatasetRecord {
   updated_at: string;
 }
 
+export interface SeriesMethodChange {
+  comparisonId: string;
+  seriesId: string;
+  seriesName: string;
+  changedFields: string[];
+}
+
 export interface ImportDiffSummary {
   isNewDataset: boolean;
   previousRevision: number | null;
@@ -180,6 +187,8 @@ export interface ImportDiffSummary {
   addedWeeks: number;
   modifiedHistoryPoints: number;
   modifiedMemberRecords: number;
+  methodChanges: SeriesMethodChange[];
+  methodNoteOnlyChangesCount: number;
   latestGridDate: string | null;
   accountNames: string[];
   batchCount: number;

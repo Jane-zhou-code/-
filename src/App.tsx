@@ -6,7 +6,7 @@ import { validateImportPayload } from './core/validator';
 import { DEMO_R1_JSON_TEXT } from './data/demoBundle';
 import { useOnlineStatus } from './hooks/usePWAInstall';
 import { WelcomeScreen } from './components/WelcomeScreen';
-import { CompareView } from './components/CompareView';
+import { CompareView, type SeriesSelection } from './components/CompareView';
 import { PoolView } from './components/PoolView';
 import { DataView } from './components/DataView';
 import { ImportPreviewModal } from './components/ImportPreviewModal';
@@ -24,6 +24,7 @@ export default function App() {
   const [selectedAccountId, setSelectedAccountId] = useState<string>('');
   const [selectedComparisonId, setSelectedComparisonId] = useState<string>('');
   const [selectedBatchId, setSelectedBatchId] = useState<string>('');
+  const [seriesSelectionsByKey, setSeriesSelectionsByKey] = useState<Record<string, SeriesSelection>>({});
 
   const [pendingOutcome, setPendingOutcome] = useState<ValidationOutcome | null>(null);
   const [isBusy, setIsBusy] = useState(false);
@@ -249,11 +250,20 @@ export default function App() {
     showToast('已保存本机备注');
   };
 
-  const handleDeleteNote = async (noteId: string) => {
-    await store.deleteNote(noteId);
+  const handleDeleteNote = async (datasetId: string, noteId: string) => {
+    await store.deleteNote(datasetId, noteId);
     await refreshFromStore();
     showToast('已删除备注');
   };
+
+  const handleChangeSeriesSelection = useCallback(
+    (comparisonId: string, next: SeriesSelection) => {
+      if (!activeDataset) return;
+      const key = `${activeDataset.dataset_id}::${comparisonId}`;
+      setSeriesSelectionsByKey((prev) => ({ ...prev, [key]: next }));
+    },
+    [activeDataset]
+  );
 
   // Hidden permissive file input so Android/Xiaomi DocumentsUI never greys out .json files from WeChat
   const hiddenFileInput = (
@@ -364,6 +374,8 @@ export default function App() {
                 onSelectAccount={setSelectedAccountId}
                 selectedComparisonId={selectedComparisonId}
                 onSelectComparison={setSelectedComparisonId}
+                seriesSelectionsByKey={seriesSelectionsByKey}
+                onChangeSeriesSelection={handleChangeSeriesSelection}
               />
             )}
 

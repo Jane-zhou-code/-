@@ -69,7 +69,7 @@ export const WeeklyChart: React.FC<WeeklyChartProps> = ({ analysis }) => {
   const width = 360;
   const height = 220;
   const padLeft = 48;
-  const padRight = 16;
+  const padRight = 18;
   const padTop = 18;
   const padBottom = 32;
   const plotW = width - padLeft - padRight;
@@ -109,10 +109,10 @@ export const WeeklyChart: React.FC<WeeklyChartProps> = ({ analysis }) => {
   const hitColW = count > 1 ? plotW / (count - 1) : plotW;
 
   return (
-    <div className="rounded-2xl border border-[#E5E8EE] bg-white p-4 sm:p-5" data-testid="weekly-chart">
+    <div className="min-w-0 rounded-2xl border border-[#E5E8EE] bg-white p-4 sm:p-5" data-testid="weekly-chart">
       {/* Tapped Week Readout Strip */}
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2 border-b border-[#F0F2F5] pb-3">
-        <div>
+        <div className="min-w-0">
           <p className="text-xs text-[#6B7280]">
             {safeIdx === 0 ? '共同基点' : '点击曲线查看当周'}
             <span className="mx-1.5 text-[#CBD5E1]">·</span>
@@ -120,7 +120,7 @@ export const WeeklyChart: React.FC<WeeklyChartProps> = ({ analysis }) => {
               {activeDate}
             </span>
           </p>
-          <p className="mt-1 text-xs text-[#4B5563]">
+          <p className="mt-1 break-words text-xs text-[#4B5563]">
             <span>{analysis.compared.series.name}</span>
             <span className="mx-1 text-[#9CA3AF]">减</span>
             <span>{analysis.benchmark.series.name}</span>
@@ -135,7 +135,7 @@ export const WeeklyChart: React.FC<WeeklyChartProps> = ({ analysis }) => {
               }`}
               data-testid="chart-active-spread"
             >
-              {safeIdx === 0 ? '0.00 个百分点' : formatSpreadPP(spreadAtIdx)}
+              {safeIdx === 0 ? '0.0 个百分点' : formatSpreadPP(spreadAtIdx)}
             </span>
           </p>
         </div>
@@ -186,10 +186,10 @@ export const WeeklyChart: React.FC<WeeklyChartProps> = ({ analysis }) => {
       </div>
 
       {/* Responsive Touch SVG */}
-      <div className="relative w-full select-none">
+      <div className="relative min-w-0 w-full overflow-hidden select-none">
         <svg
           viewBox={`0 0 ${width} ${height}`}
-          className="h-auto w-full overflow-visible"
+          className="block h-auto w-full max-w-full"
           role="img"
           aria-label={`周线累计收益对比图，共同区间 ${analysis.startDate} 至 ${analysis.endDate}`}
         >
@@ -369,7 +369,7 @@ export const WeeklyChart: React.FC<WeeklyChartProps> = ({ analysis }) => {
       </div>
 
       {/* Concise Week Selector Buttons for effortless thumb tap on phones */}
-      <div className="mt-2 flex items-center gap-1.5 overflow-x-auto pb-1">
+      <div className="mt-2 flex max-w-full items-center gap-1.5 overflow-x-auto pb-1">
         {analysis.commonDates.map((date, idx) => {
           const active = idx === safeIdx;
           return (

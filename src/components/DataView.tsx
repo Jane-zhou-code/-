@@ -38,9 +38,9 @@ export const DataView: React.FC<DataViewProps> = ({
   const hasDemo = datasets.some((d) => d.data_kind === 'demo');
 
   return (
-    <div className="grid gap-4 lg:grid-cols-12 lg:items-start">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start">
       {/* Primary Import / Update & Backup Card */}
-      <div className="space-y-4 lg:col-span-7">
+      <div className="min-w-0 space-y-4 lg:col-span-7">
         <section className="space-y-4 rounded-2xl border border-[#E5E8EE] bg-white p-4 sm:p-5">
           <div>
             <h2 className="text-base font-semibold text-[#111827]">更新数据与备份</h2>
@@ -193,7 +193,7 @@ export const DataView: React.FC<DataViewProps> = ({
       </div>
 
       {/* Right Column: PWA Install & Privacy */}
-      <div className="space-y-4 lg:col-span-5">
+      <div className="min-w-0 space-y-4 lg:col-span-5">
         {!isInstalled && (
           <section className="space-y-3 rounded-2xl border border-[#E5E8EE] bg-white p-4 sm:p-5">
             <div className="flex items-start gap-3">

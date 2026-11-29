@@ -199,99 +199,125 @@ export function computeCommonWindow(
 }
 
 /**
- * Generates ergonomic 1-tap strategy comparison presets tailored to the series available.
+ * Generates 1-tap strategy comparison presets using ONLY explicit default_series_ids,
+ * explicit series.kind, and real series names — never guessing roles from array position
+ * or brittle substring matching.
  */
 export function buildQuickPresets(comparison: ComparisonItem): QuickPreset[] {
   const presets: QuickPreset[] = [];
-  const defaultBench = comparison.default_series_ids[0];
-  const defaultComp = comparison.default_series_ids[1];
-  const defaultRef = comparison.default_series_ids[2] ?? null;
+  const seenKeys = new Set<string>();
+  const byId = new Map<string, ComparisonSeries>(comparison.series.map((s) => [s.id, s]));
 
-  const findSeries = (pred: (s: ComparisonSeries) => boolean) => comparison.series.find(pred);
-  const adoptedSeries =
-    findSeries((s) => s.id === defaultComp) ??
-    findSeries((s) => s.kind === 'simulation' && s.name.includes('采用')) ??
-    comparison.series[1] ??
-    comparison.series[0];
-  const submittedSeries =
-    findSeries((s) => s.id === defaultBench) ??
-    findSeries((s) => s.kind === 'simulation' && s.name.includes('送筛')) ??
-    comparison.series[0];
-  const cashSeries = findSeries(
-    (s) => s.kind === 'simulation' && (s.name.includes('留现金') || s.id.includes('cash'))
-  );
-  const budgetIndex = findSeries((s) => s.kind === 'budget_index');
-  const marketIndex = findSeries((s) => s.kind === 'market_index');
-  const actualSeries = findSeries((s) => s.kind === 'actual');
+  const addPreset = (preset: QuickPreset) => {
+    if (preset.benchmarkId === preset.comparedId) return;
+    const key = `${preset.comparedId}::${preset.benchmarkId}::${preset.referenceId ?? ''}`;
+    if (seenKeys.has(key)) return;
+    seenKeys.add(key);
+    presets.push(preset);
+  };
 
-  // Preset 1: Default screening comparison (Adopted vs Submitted)
-  if (submittedSeries && adoptedSeries && submittedSeries.id !== adoptedSeries.id) {
-    presets.push({
-      id: 'default-screen',
-      label: '采用 vs 送筛',
-      benchmarkId: submittedSeries.id,
-      comparedId: adoptedSeries.id,
+  const defaultBench = byId.get(comparison.default_series_ids[0]);
+  const defaultComp = byId.get(comparison.default_series_ids[1]);
+  const defaultRef =
+    comparison.default_series_ids[2] && byId.has(comparison.default_series_ids[2])
+      ? comparison.default_series_ids[2]
+      : null;
+
+  // Preset 1: Bundle's explicit default pair, labeled strictly with real series names
+  if (defaultBench && defaultComp && defaultBench.id !== defaultComp.id) {
+    addPreset({
+      id: 'default-pair',
+      label: `${defaultComp.name} vs ${defaultBench.name}`,
+      benchmarkId: defaultBench.id,
+      comparedId: defaultComp.id,
       referenceId: defaultRef,
     });
   }
 
-  // Preset 2: Adopted vs Same-budget index
-  if (adoptedSeries && budgetIndex) {
-    presets.push({
-      id: 'adopted-vs-budget-index',
-      label: '采用 vs 同预算指数',
-      benchmarkId: budgetIndex.id,
-      comparedId: adoptedSeries.id,
-      referenceId: null,
-    });
-  }
+  // Identify primary strategy series strictly by explicit kind (preferring default compared/benchmark if portfolio-type)
+  const isPortfolioKind = (s: ComparisonSeries | undefined): s is ComparisonSeries =>
+    Boolean(s && (s.kind === 'simulation' || s.kind === 'actual'));
 
-  // Preset 3: Adopted vs Raw market index
-  if (adoptedSeries && marketIndex) {
-    presets.push({
-      id: 'adopted-vs-market-index',
-      label: '采用 vs 原始指数',
-      benchmarkId: marketIndex.id,
-      comparedId: adoptedSeries.id,
-      referenceId: null,
-    });
-  }
+  const primaryStrategy =
+    (isPortfolioKind(defaultComp) ? defaultComp : undefined) ??
+    (isPortfolioKind(defaultBench) ? defaultBench : undefined) ??
+    comparison.series.find((s) => s.kind === 'actual') ??
+    comparison.series.find((s) => s.kind === 'simulation') ??
+    null;
 
-  // Preset 4: Cash-retained vs Adopted (if available)
-  if (cashSeries && adoptedSeries && cashSeries.id !== adoptedSeries.id) {
-    presets.push({
-      id: 'cash-vs-adopted',
-      label: '留现金 vs 采用',
-      benchmarkId: adoptedSeries.id,
-      comparedId: cashSeries.id,
-      referenceId: null,
-    });
-  }
+  if (primaryStrategy) {
+    // Compare primary strategy against explicit budget_index benchmarks
+    for (const s of comparison.series) {
+      if (s.kind === 'budget_index' && s.id !== primaryStrategy.id) {
+        addPreset({
+          id: `vs-budget-${s.id}`,
+          label: `${primaryStrategy.name} vs ${s.name}`,
+          benchmarkId: s.id,
+          comparedId: primaryStrategy.id,
+          referenceId: null,
+        });
+      }
+    }
 
-  // Preset 5: Actual vs Adopted (when actual series exists in real bundles)
-  if (actualSeries && adoptedSeries && actualSeries.id !== adoptedSeries.id) {
-    presets.push({
-      id: 'actual-vs-adopted',
-      label: '实盘 vs 采用模拟',
-      benchmarkId: adoptedSeries.id,
-      comparedId: actualSeries.id,
-      referenceId: null,
-    });
+    // Compare primary strategy against explicit market_index benchmarks
+    for (const s of comparison.series) {
+      if (s.kind === 'market_index' && s.id !== primaryStrategy.id) {
+        addPreset({
+          id: `vs-market-${s.id}`,
+          label: `${primaryStrategy.name} vs ${s.name}`,
+          benchmarkId: s.id,
+          comparedId: primaryStrategy.id,
+          referenceId: null,
+        });
+      }
+    }
+
+    // Compare any actual series against primary strategy (if distinct)
+    for (const s of comparison.series) {
+      if (s.kind === 'actual' && s.id !== primaryStrategy.id) {
+        addPreset({
+          id: `actual-${s.id}`,
+          label: `${s.name} vs ${primaryStrategy.name}`,
+          benchmarkId: primaryStrategy.id,
+          comparedId: s.id,
+          referenceId: null,
+        });
+      }
+    }
+
+    // Compare other simulation variants (e.g. cash-retained simulation) against primary strategy
+    for (const s of comparison.series) {
+      if (
+        s.kind === 'simulation' &&
+        s.id !== primaryStrategy.id &&
+        s.id !== defaultBench?.id &&
+        s.id !== defaultComp?.id
+      ) {
+        addPreset({
+          id: `sim-${s.id}`,
+          label: `${s.name} vs ${primaryStrategy.name}`,
+          benchmarkId: primaryStrategy.id,
+          comparedId: s.id,
+          referenceId: null,
+        });
+      }
+    }
   }
 
   return presets;
 }
 
 /**
- * Formats decimal return as percentage string, e.g. 0.04 -> "+4.00%", -0.015 -> "-1.50%".
+ * Formats decimal return as percentage string, e.g. 0.04 -> "+4.0%", -0.015 -> "-1.5%".
+ * Underlying calculations retain full precision; display defaults to 1 decimal place.
  */
 export function formatPercent(value: number | null, options?: { signed?: boolean; digits?: number }): string {
   if (value === null || !Number.isFinite(value)) return '—';
-  const digits = options?.digits ?? 2;
+  const digits = options?.digits ?? 1;
   const pct = value * 100;
   const absFormatted = Math.abs(pct).toFixed(digits);
   if (Math.abs(pct) < 1e-9) {
-    return options?.signed ? `0.${'0'.repeat(digits)}%` : `0.${'0'.repeat(digits)}%`;
+    return `0.${'0'.repeat(digits)}%`;
   }
   if (pct > 0) {
     return options?.signed ? `+${absFormatted}%` : `${absFormatted}%`;
@@ -300,9 +326,9 @@ export function formatPercent(value: number | null, options?: { signed?: boolean
 }
 
 /**
- * Formats return spread number only (without unit), e.g. 0.01 -> "+1.00".
+ * Formats return spread number only (without unit), e.g. 0.01 -> "+1.0".
  */
-export function formatSpreadNumber(value: number | null, digits = 2): string {
+export function formatSpreadNumber(value: number | null, digits = 1): string {
   if (value === null || !Number.isFinite(value)) return '—';
   const pp = value * 100;
   const absFormatted = Math.abs(pp).toFixed(digits);
@@ -311,9 +337,9 @@ export function formatSpreadNumber(value: number | null, digits = 2): string {
 }
 
 /**
- * Formats return spread in percentage points ("个百分点"), e.g. 0.01 -> "+1.00 个百分点".
+ * Formats return spread in percentage points ("个百分点"), e.g. 0.01 -> "+1.0 个百分点".
  */
-export function formatSpreadPP(value: number | null, digits = 2): string {
+export function formatSpreadPP(value: number | null, digits = 1): string {
   const num = formatSpreadNumber(value, digits);
   return num === '—' ? '—' : `${num} 个百分点`;
 }

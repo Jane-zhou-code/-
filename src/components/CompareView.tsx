@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { ArrowLeftRight, ChevronDown, ChevronUp, ExternalLink, Info } from 'lucide-react';
 import type { BacktestBundle, ComparisonItem, ComparisonSeries } from '../types/protocol';
 import {
@@ -10,12 +10,20 @@ import {
 } from '../core/analytics';
 import { WeeklyChart } from './WeeklyChart';
 
+export interface SeriesSelection {
+  benchmarkId: string;
+  comparedId: string;
+  referenceId: string | null;
+}
+
 interface CompareViewProps {
   bundle: BacktestBundle;
   selectedAccountId: string;
   onSelectAccount: (accountId: string) => void;
   selectedComparisonId: string;
   onSelectComparison: (comparisonId: string) => void;
+  seriesSelectionsByKey: Record<string, SeriesSelection>;
+  onChangeSeriesSelection: (comparisonId: string, next: SeriesSelection) => void;
 }
 
 const RETURN_BASIS_LABELS: Record<string, string> = {
@@ -37,6 +45,8 @@ export const CompareView: React.FC<CompareViewProps> = ({
   onSelectAccount,
   selectedComparisonId,
   onSelectComparison,
+  seriesSelectionsByKey,
+  onChangeSeriesSelection,
 }) => {
   const accountComparisons = useMemo(
     () => bundle.comparisons.filter((c) => c.account_id === selectedAccountId),
@@ -51,33 +61,10 @@ export const CompareView: React.FC<CompareViewProps> = ({
     [accountComparisons, selectedComparisonId, bundle.comparisons]
   );
 
-  const [benchmarkId, setBenchmarkId] = useState<string>('');
-  const [comparedId, setComparedId] = useState<string>('');
-  const [referenceId, setReferenceId] = useState<string | null>(null);
   const [showMethod, setShowMethod] = useState<boolean>(false);
 
-  // Sync default series whenever activeComparison changes
-  useEffect(() => {
-    if (!activeComparison) return;
-    const seriesIds = new Set(activeComparison.series.map((s) => s.id));
-    const defaultBench = activeComparison.default_series_ids[0];
-    const defaultComp = activeComparison.default_series_ids[1];
-    const defaultRef = activeComparison.default_series_ids[2] ?? null;
-
-    setBenchmarkId((prev) => (prev && seriesIds.has(prev) ? prev : defaultBench));
-    setComparedId((prev) => (prev && seriesIds.has(prev) ? prev : defaultComp));
-    setReferenceId((prev) => (prev && seriesIds.has(prev) ? prev : defaultRef));
-  }, [activeComparison?.id]);
-
-  // Reset series selection cleanly when switching accounts/comparisons
   const handleSelectComparison = (compId: string) => {
     onSelectComparison(compId);
-    const comp = bundle.comparisons.find((c) => c.id === compId);
-    if (comp) {
-      setBenchmarkId(comp.default_series_ids[0]);
-      setComparedId(comp.default_series_ids[1]);
-      setReferenceId(comp.default_series_ids[2] ?? null);
-    }
   };
 
   const handleSelectAccount = (accId: string) => {
@@ -85,33 +72,58 @@ export const CompareView: React.FC<CompareViewProps> = ({
     const firstComp = bundle.comparisons.find((c) => c.account_id === accId);
     if (firstComp) {
       onSelectComparison(firstComp.id);
-      setBenchmarkId(firstComp.default_series_ids[0]);
-      setComparedId(firstComp.default_series_ids[1]);
-      setReferenceId(firstComp.default_series_ids[2] ?? null);
     }
   };
 
-  if (!activeComparison) {
-    return (
-      <div className="rounded-2xl border border-[#E5E8EE] bg-white p-6 text-center text-sm text-[#6B7280]">
-        当前数据包暂无可展示的策略对比。
-      </div>
-    );
-  }
+  const savedSelection = activeComparison
+    ? seriesSelectionsByKey[`${bundle.dataset_id}::${activeComparison.id}`]
+    : undefined;
 
-  const effectiveBenchId = benchmarkId || activeComparison.default_series_ids[0];
-  const effectiveCompId = comparedId || activeComparison.default_series_ids[1];
-
-  const analysis = useMemo(
-    () => computeCommonWindow(activeComparison, effectiveBenchId, effectiveCompId, referenceId),
-    [activeComparison, effectiveBenchId, effectiveCompId, referenceId]
+  const seriesIdSet = useMemo(
+    () => new Set(activeComparison ? activeComparison.series.map((s) => s.id) : []),
+    [activeComparison]
   );
 
-  const presets = useMemo(() => buildQuickPresets(activeComparison), [activeComparison]);
+  const effectiveBenchId = activeComparison
+    ? savedSelection?.benchmarkId && seriesIdSet.has(savedSelection.benchmarkId)
+      ? savedSelection.benchmarkId
+      : activeComparison.default_series_ids[0]
+    : '';
 
-  const activeBatch = activeComparison.batch_id
-    ? bundle.batches.find((b) => b.id === activeComparison.batch_id) ?? null
+  const effectiveCompId = activeComparison
+    ? savedSelection?.comparedId && seriesIdSet.has(savedSelection.comparedId)
+      ? savedSelection.comparedId
+      : activeComparison.default_series_ids[1]
+    : '';
+
+  const effectiveRefId = activeComparison
+    ? savedSelection !== undefined
+      ? savedSelection.referenceId &&
+        seriesIdSet.has(savedSelection.referenceId) &&
+        savedSelection.referenceId !== effectiveBenchId &&
+        savedSelection.referenceId !== effectiveCompId
+        ? savedSelection.referenceId
+        : null
+      : activeComparison.default_series_ids[2] ?? null
     : null;
+
+  const updateSelection = (next: SeriesSelection) => {
+    if (!activeComparison) return;
+    onChangeSeriesSelection(activeComparison.id, next);
+  };
+
+  const analysis = useMemo(
+    () =>
+      activeComparison
+        ? computeCommonWindow(activeComparison, effectiveBenchId, effectiveCompId, effectiveRefId)
+        : null,
+    [activeComparison, effectiveBenchId, effectiveCompId, effectiveRefId]
+  );
+
+  const presets = useMemo(
+    () => (activeComparison ? buildQuickPresets(activeComparison) : []),
+    [activeComparison]
+  );
 
   const latestHolding = useMemo(() => {
     const list = bundle.holdings_snapshots
@@ -125,29 +137,52 @@ export const CompareView: React.FC<CompareViewProps> = ({
     [bundle.sources]
   );
 
+  if (!activeComparison || !analysis) {
+    return (
+      <div className="rounded-2xl border border-[#E5E8EE] bg-white p-6 text-center text-sm text-[#6B7280]">
+        当前数据包暂无可展示的策略对比。
+      </div>
+    );
+  }
+
+  const activeBatch = activeComparison.batch_id
+    ? bundle.batches.find((b) => b.id === activeComparison.batch_id) ?? null
+    : null;
+
   const handleSwap = () => {
-    setBenchmarkId(effectiveCompId);
-    setComparedId(effectiveBenchId);
+    updateSelection({
+      benchmarkId: effectiveCompId,
+      comparedId: effectiveBenchId,
+      referenceId: effectiveRefId,
+    });
   };
 
   const handleChangeCompared = (nextId: string) => {
-    if (nextId === effectiveBenchId) {
-      setBenchmarkId(effectiveCompId);
-    }
-    if (nextId === referenceId) {
-      setReferenceId(null);
-    }
-    setComparedId(nextId);
+    const nextBench = nextId === effectiveBenchId ? effectiveCompId : effectiveBenchId;
+    const nextRef = nextId === effectiveRefId || nextBench === effectiveRefId ? null : effectiveRefId;
+    updateSelection({
+      benchmarkId: nextBench,
+      comparedId: nextId,
+      referenceId: nextRef,
+    });
   };
 
   const handleChangeBenchmark = (nextId: string) => {
-    if (nextId === effectiveCompId) {
-      setComparedId(effectiveBenchId);
-    }
-    if (nextId === referenceId) {
-      setReferenceId(null);
-    }
-    setBenchmarkId(nextId);
+    const nextComp = nextId === effectiveCompId ? effectiveBenchId : effectiveCompId;
+    const nextRef = nextId === effectiveRefId || nextComp === effectiveRefId ? null : effectiveRefId;
+    updateSelection({
+      benchmarkId: nextId,
+      comparedId: nextComp,
+      referenceId: nextRef,
+    });
+  };
+
+  const handleChangeReference = (nextRef: string | null) => {
+    updateSelection({
+      benchmarkId: effectiveBenchId,
+      comparedId: effectiveCompId,
+      referenceId: nextRef,
+    });
   };
 
   const spreadDirection =
@@ -178,10 +213,10 @@ export const CompareView: React.FC<CompareViewProps> = ({
   );
 
   return (
-    <div className="space-y-4">
+    <div className="min-w-0 space-y-4">
       {/* Account & Batch Compact Switcher */}
-      <section aria-label="账户与批次切换" className="space-y-2.5">
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+      <section aria-label="账户与批次切换" className="min-w-0 space-y-2.5">
+        <div className="flex max-w-full items-center gap-1.5 overflow-x-auto pb-0.5">
           {bundle.accounts.map((acc) => {
             const active = acc.id === selectedAccountId;
             return (
@@ -204,7 +239,7 @@ export const CompareView: React.FC<CompareViewProps> = ({
         {/* Batch / Continuous Account selector + quiet context metadata */}
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#6B7280]">
           {accountComparisons.length > 1 ? (
-            <div className="flex items-center gap-1.5 overflow-x-auto">
+            <div className="flex max-w-full items-center gap-1.5 overflow-x-auto">
               {accountComparisons.map((comp) => {
                 const active = comp.id === activeComparison.id;
                 const label = comp.batch_id === null ? `连续账户 · ${comp.name}` : comp.name;
@@ -252,21 +287,23 @@ export const CompareView: React.FC<CompareViewProps> = ({
         </div>
         {/* Mobile Above-the-Fold 1-Tap Quick Compare Presets */}
         {presets.length > 0 && (
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 lg:hidden" aria-label="快捷策略对比">
+          <div className="flex max-w-full items-center gap-1.5 overflow-x-auto pb-0.5 lg:hidden" aria-label="快捷策略对比">
             {presets.map((preset) => {
               const isActive =
                 effectiveBenchId === preset.benchmarkId &&
                 effectiveCompId === preset.comparedId &&
-                referenceId === preset.referenceId;
+                effectiveRefId === preset.referenceId;
               return (
                 <button
                   key={`m-${preset.id}`}
                   type="button"
-                  onClick={() => {
-                    setBenchmarkId(preset.benchmarkId);
-                    setComparedId(preset.comparedId);
-                    setReferenceId(preset.referenceId);
-                  }}
+                  onClick={() =>
+                    updateSelection({
+                      benchmarkId: preset.benchmarkId,
+                      comparedId: preset.comparedId,
+                      referenceId: preset.referenceId,
+                    })
+                  }
                   className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-xl px-3.5 text-xs font-medium transition-colors ${
                     isActive
                       ? 'bg-[#1D4ED8] text-white'
@@ -282,13 +319,14 @@ export const CompareView: React.FC<CompareViewProps> = ({
       </section>
 
       {/* Main Responsive Grid: Desktop 2-col (Chart left, Controls & Metrics right), Mobile single-col */}
-      <div className="grid gap-4 lg:grid-cols-12 lg:items-start">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start">
         {/* Left/Top Focal Anchor: Common Window + Hero Spread + Chart */}
-        <div className="space-y-4 lg:col-span-7">
+        <div className="min-w-0 space-y-4 lg:col-span-7">
           {/* Focal Anchor: Strategy Difference Hero Card */}
           <section
             aria-label="核心策略差异"
-            className="rounded-2xl border border-[#E5E8EE] bg-white p-4 sm:p-5"
+            data-testid="strategy-hero-card"
+            className="min-w-0 rounded-2xl border border-[#E5E8EE] bg-white p-4 sm:p-5"
           >
             {/* Always-visible Common Window Header */}
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#6B7280]">
@@ -332,7 +370,7 @@ export const CompareView: React.FC<CompareViewProps> = ({
                 analysis.reference ? 'grid-cols-1 sm:grid-cols-3' : 'grid-cols-2'
               }`}
             >
-              <div>
+              <div className="min-w-0">
                 <p className="truncate text-xs text-[#6B7280]">
                   对比 · {analysis.compared.series.name}
                 </p>
@@ -347,7 +385,7 @@ export const CompareView: React.FC<CompareViewProps> = ({
                 </p>
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <p className="truncate text-xs text-[#6B7280]">
                   基准 · {analysis.benchmark.series.name}
                 </p>
@@ -363,7 +401,7 @@ export const CompareView: React.FC<CompareViewProps> = ({
               </div>
 
               {analysis.reference && (
-                <div>
+                <div className="min-w-0">
                   <p className="truncate text-xs text-[#B45309]">
                     参考 · {analysis.reference.series.name}
                   </p>
@@ -407,11 +445,11 @@ export const CompareView: React.FC<CompareViewProps> = ({
         </div>
 
         {/* Right/Bottom Controls: Quick Compare + Explicit Slots + Collapsible Method */}
-        <div className="space-y-4 lg:col-span-5">
+        <div className="min-w-0 space-y-4 lg:col-span-5">
           {/* Quick Presets (Desktop) + Explicit Slot Pickers */}
           <section
             aria-label="策略选择"
-            className="space-y-4 rounded-2xl border border-[#E5E8EE] bg-white p-4 sm:p-5"
+            className="min-w-0 space-y-4 rounded-2xl border border-[#E5E8EE] bg-white p-4 sm:p-5"
           >
             {presets.length > 0 && (
               <div className="hidden lg:block">
@@ -421,17 +459,19 @@ export const CompareView: React.FC<CompareViewProps> = ({
                     const isActive =
                       effectiveBenchId === preset.benchmarkId &&
                       effectiveCompId === preset.comparedId &&
-                      referenceId === preset.referenceId;
+                      effectiveRefId === preset.referenceId;
                     return (
                       <button
                         key={preset.id}
                         type="button"
-                        onClick={() => {
-                          setBenchmarkId(preset.benchmarkId);
-                          setComparedId(preset.comparedId);
-                          setReferenceId(preset.referenceId);
-                        }}
-                        className={`min-h-[44px] whitespace-nowrap rounded-xl px-3.5 text-xs font-medium transition-colors ${
+                        onClick={() =>
+                          updateSelection({
+                            benchmarkId: preset.benchmarkId,
+                            comparedId: preset.comparedId,
+                            referenceId: preset.referenceId,
+                          })
+                        }
+                        className={`min-h-[44px] rounded-xl px-3.5 text-left text-xs font-medium transition-colors ${
                           isActive
                             ? 'bg-[#1D4ED8] text-white'
                             : 'border border-[#E5E8EE] bg-[#F7F8FA] text-[#374151] hover:bg-[#EEF0F4]'
@@ -502,8 +542,8 @@ export const CompareView: React.FC<CompareViewProps> = ({
                     </label>
                     <select
                       id="select-reference"
-                      value={referenceId ?? ''}
-                      onChange={(e) => setReferenceId(e.target.value || null)}
+                      value={effectiveRefId ?? ''}
+                      onChange={(e) => handleChangeReference(e.target.value || null)}
                       className="min-h-[44px] w-full rounded-xl border border-[#D1D5DB] bg-white px-3 text-sm text-[#111827] focus:border-[#1D4ED8] focus:outline-none"
                     >
                       <option value="">不叠加第 3 条线（默认）</option>

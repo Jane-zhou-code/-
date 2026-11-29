@@ -3,6 +3,7 @@ import type {
   BacktestBundle,
   ImportDiffSummary,
   LocalNote,
+  SeriesMethodChange,
   StoredDatasetRecord,
   ValidationOutcome,
 } from '../types/protocol';
@@ -727,6 +728,8 @@ function computeBundleDiff(prev: BacktestBundle | null, next: BacktestBundle): I
   let addedWeeks = 0;
   let modifiedHistoryPoints = 0;
   let modifiedMemberRecords = 0;
+  const methodChanges: SeriesMethodChange[] = [];
+  let methodNoteOnlyChangesCount = 0;
 
   if (prev) {
     const prevCompById = new Map(prev.comparisons.map((c) => [c.id, c]));
@@ -750,6 +753,34 @@ function computeBundleDiff(prev: BacktestBundle | null, next: BacktestBundle): I
           if (oldPt && (oldPt.nav !== pt.nav || oldPt.missing_reason !== pt.missing_reason)) {
             modifiedHistoryPoints++;
           }
+        }
+
+        // Detect substantive method changes vs pure note wording changes on the same series ID
+        const substantiveFields: Array<[keyof typeof s.method, string]> = [
+          ['return_basis', '收益口径'],
+          ['initial_stock_ratio', '初始股票比例'],
+          ['valuation_rule', '估值与交易规则'],
+          ['weight_rule', '权重规则'],
+          ['dividend_rule', '分红处理'],
+          ['cash_rule', '现金规则'],
+          ['fee_rule', '费用假设'],
+          ['rebalance_rule', '调仓规则'],
+        ];
+        const changedFields: string[] = [];
+        for (const [field, label] of substantiveFields) {
+          if (ps.method[field] !== s.method[field]) {
+            changedFields.push(label);
+          }
+        }
+        if (changedFields.length > 0) {
+          methodChanges.push({
+            comparisonId: c.id,
+            seriesId: s.id,
+            seriesName: s.name,
+            changedFields,
+          });
+        } else if (ps.method.note !== s.method.note) {
+          methodNoteOnlyChangesCount++;
         }
       }
     }
@@ -781,6 +812,8 @@ function computeBundleDiff(prev: BacktestBundle | null, next: BacktestBundle): I
     addedWeeks,
     modifiedHistoryPoints,
     modifiedMemberRecords,
+    methodChanges,
+    methodNoteOnlyChangesCount,
     latestGridDate,
     accountNames: next.accounts.map((a) => a.name),
     batchCount: next.batches.length,

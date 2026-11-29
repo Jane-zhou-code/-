@@ -2,24 +2,22 @@
 
 @layer base {
   :root {
-    --font-sans: "Plus Jakarta Sans", "Noto Sans SC", "MiSans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-sans: "MiSans", "PingFang SC", "HarmonyOS Sans SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+    --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "MiSans", "PingFang SC", sans-serif;
   }
 
   html {
     font-family: var(--font-sans);
     -webkit-tap-highlight-color: transparent;
-    overflow-x: clip;
   }
 
   body {
-    overflow-x: clip;
     padding-bottom: env(safe-area-inset-bottom);
   }
 }
 
 .font-num {
-  font-family: "IBM Plex Mono", "Noto Sans SC", "MiSans", "PingFang SC", sans-serif;
+  font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
 }
 

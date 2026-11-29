@@ -11,7 +11,7 @@ interface PoolViewProps {
   selectedBatchId: string;
   onSelectBatch: (batchId: string) => void;
   onSaveNote: (note: LocalNote) => Promise<void>;
-  onDeleteNote: (noteId: string) => Promise<void>;
+  onDeleteNote: (datasetId: string, noteId: string) => Promise<void>;
 }
 
 type PoolFilter = 'all' | 'adopted' | 'not_adopted' | 'unconfirmed';
@@ -143,7 +143,9 @@ export const PoolView: React.FC<PoolViewProps> = ({
     setSavingNote(true);
     try {
       const now = new Date().toISOString();
-      const existing = editingNoteId ? notes.find((n) => n.id === editingNoteId) : undefined;
+      const existing = editingNoteId
+        ? notes.find((n) => n.dataset_id === bundle.dataset_id && n.id === editingNoteId)
+        : undefined;
       const note: LocalNote = {
         id: existing?.id ?? `note-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
         dataset_id: bundle.dataset_id,
@@ -307,7 +309,7 @@ export const PoolView: React.FC<PoolViewProps> = ({
                       </button>
                       <button
                         type="button"
-                        onClick={() => void onDeleteNote(n.id)}
+                        onClick={() => void onDeleteNote(bundle.dataset_id, n.id)}
                         aria-label="删除这条备注"
                         className="flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg text-[#6B7280] hover:bg-[#FEE2E2] hover:text-[#B91C1C]"
                       >
@@ -414,8 +416,8 @@ export const PoolView: React.FC<PoolViewProps> = ({
       </div>
 
       {/* Mobile detail-only screen vs Desktop 2-column master-detail */}
-      <div className="grid gap-4 lg:grid-cols-12 lg:items-start">
-        <div className={`space-y-3 lg:col-span-7 ${selectedMember ? 'hidden lg:block' : 'block'}`}>
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start">
+        <div className={`min-w-0 space-y-3 lg:col-span-7 ${selectedMember ? 'hidden lg:block' : 'block'}`}>
           {/* Search + Filter */}
           <div className="space-y-2.5 rounded-2xl border border-[#E5E8EE] bg-white p-3.5 sm:p-4">
             <div className="relative">
@@ -543,7 +545,7 @@ export const PoolView: React.FC<PoolViewProps> = ({
         </div>
 
         {/* Right Detail Panel (always visible on desktop when selected; replaces list on mobile) */}
-        <div className={`lg:col-span-5 ${selectedMember ? 'block' : 'hidden lg:block'}`}>
+        <div className={`min-w-0 lg:col-span-5 ${selectedMember ? 'block' : 'hidden lg:block'}`}>
           {selectedMember ? (
             renderDetailPanel(selectedMember)
           ) : (

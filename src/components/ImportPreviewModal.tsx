@@ -155,10 +155,33 @@ export const ImportPreviewModal: React.FC<ImportPreviewModalProps> = ({
                   本次变更：新增 {outcome.diff.addedWeeks} 周
                   {outcome.diff.modifiedHistoryPoints > 0 && ` · 更正 ${outcome.diff.modifiedHistoryPoints} 个历史净值点`}
                   {outcome.diff.modifiedMemberRecords > 0 && ` · 更新 ${outcome.diff.modifiedMemberRecords} 条股票记录`}
+                  {outcome.diff.methodNoteOnlyChangesCount > 0 &&
+                    ` · 补充说明文字微调 ${outcome.diff.methodNoteOnlyChangesCount} 条`}
                   。你在手机上写的文字备注会完整保留。
                 </div>
               )}
             </div>
+
+            {!outcome.diff.isNewDataset && outcome.diff.methodChanges.length > 0 && (
+              <div
+                className="space-y-1.5 rounded-xl border border-[#FDE68A] bg-[#FFFBEB] p-3.5 text-xs leading-relaxed text-[#92400E]"
+                data-testid="method-change-warning"
+              >
+                <p className="font-semibold">
+                  注意：有 {outcome.diff.methodChanges.length} 条策略的计算方法发生变更
+                </p>
+                <ul className="space-y-1">
+                  {outcome.diff.methodChanges.map((mc) => (
+                    <li key={`${mc.comparisonId}:${mc.seriesId}`}>
+                      • {mc.seriesName}（{mc.changedFields.join('、')}）
+                    </li>
+                  ))}
+                </ul>
+                <p className="text-[#B45309]">
+                  若属于更换新策略，建议在 Mac 端使用新系列 ID；若确认是预期调整，可直接点击“确认更新”。
+                </p>
+              </div>
+            )}
 
             <div className="flex gap-3">
               <button
