@@ -1,0 +1,2161 @@
+{
+  "format": "jane_backtest_bundle",
+  "schema_version": "1.0.0",
+  "dataset_id": "demo-mobile-v1",
+  "bundle_id": "demo-mobile-r2",
+  "revision": 2,
+  "mode": "full_snapshot",
+  "data_kind": "demo",
+  "generated_at": "2026-11-28T09:00:00+08:00",
+  "market_timezone": "Asia/Shanghai",
+  "description": "全部为虚构演示数据，不是Jane的股票、持仓、成交或回测；65只候选中演示采用53只。",
+  "sources": [
+    {
+      "id": "demo-source",
+      "title": "人工编制的原型演示数据",
+      "type": "demo",
+      "as_of": "2026-11-27",
+      "url": null,
+      "note": "纯虚构。日期仅用于测试周线显示，收益不来自行情。"
+    }
+  ],
+  "accounts": [
+    {
+      "id": "demo-blue",
+      "name": "蓝筹演示",
+      "currency": "CNY"
+    },
+    {
+      "id": "demo-growth",
+      "name": "成长演示",
+      "currency": "CNY"
+    }
+  ],
+  "securities": [
+    {
+      "id": "demo-blue-stock-001",
+      "code": "DEMO-BLUE-001",
+      "name": "蓝筹演示股票01",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-blue-stock-002",
+      "code": "DEMO-BLUE-002",
+      "name": "蓝筹演示股票02",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-blue-stock-003",
+      "code": "DEMO-BLUE-003",
+      "name": "蓝筹演示股票03",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-blue-stock-004",
+      "code": "DEMO-BLUE-004",
+      "name": "蓝筹演示股票04",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-blue-stock-005",
+      "code": "DEMO-BLUE-005",
+      "name": "蓝筹演示股票05",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-blue-stock-006",
+      "code": "DEMO-BLUE-006",
+      "name": "蓝筹演示股票06",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-blue-stock-007",
+      "code": "DEMO-BLUE-007",
+      "name": "蓝筹演示股票07",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-blue-stock-008",
+      "code": "DEMO-BLUE-008",
+      "name": "蓝筹演示股票08",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-blue-stock-009",
+      "code": "DEMO-BLUE-009",
+      "name": "蓝筹演示股票09",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-blue-stock-010",
+      "code": "DEMO-BLUE-010",
+      "name": "蓝筹演示股票10",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-blue-stock-011",
+      "code": "DEMO-BLUE-011",
+      "name": "蓝筹演示股票11",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-blue-stock-012",
+      "code": "DEMO-BLUE-012",
+      "name": "蓝筹演示股票12",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-blue-stock-013",
+      "code": "DEMO-BLUE-013",
+      "name": "蓝筹演示股票13",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-blue-stock-014",
+      "code": "DEMO-BLUE-014",
+      "name": "蓝筹演示股票14",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-blue-stock-015",
+      "code": "DEMO-BLUE-015",
+      "name": "蓝筹演示股票15",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-blue-stock-016",
+      "code": "DEMO-BLUE-016",
+      "name": "蓝筹演示股票16",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-blue-stock-017",
+      "code": "DEMO-BLUE-017",
+      "name": "蓝筹演示股票17",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-blue-stock-018",
+      "code": "DEMO-BLUE-018",
+      "name": "蓝筹演示股票18",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-blue-stock-019",
+      "code": "DEMO-BLUE-019",
+      "name": "蓝筹演示股票19",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-blue-stock-020",
+      "code": "DEMO-BLUE-020",
+      "name": "蓝筹演示股票20",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-blue-stock-021",
+      "code": "DEMO-BLUE-021",
+      "name": "蓝筹演示股票21",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-blue-stock-022",
+      "code": "DEMO-BLUE-022",
+      "name": "蓝筹演示股票22",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-blue-stock-023",
+      "code": "DEMO-BLUE-023",
+      "name": "蓝筹演示股票23",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-blue-stock-024",
+      "code": "DEMO-BLUE-024",
+      "name": "蓝筹演示股票24",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-blue-stock-025",
+      "code": "DEMO-BLUE-025",
+      "name": "蓝筹演示股票25",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-growth-stock-001",
+      "code": "DEMO-GROWTH-001",
+      "name": "成长演示股票01",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-growth-stock-002",
+      "code": "DEMO-GROWTH-002",
+      "name": "成长演示股票02",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-growth-stock-003",
+      "code": "DEMO-GROWTH-003",
+      "name": "成长演示股票03",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-growth-stock-004",
+      "code": "DEMO-GROWTH-004",
+      "name": "成长演示股票04",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-growth-stock-005",
+      "code": "DEMO-GROWTH-005",
+      "name": "成长演示股票05",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-growth-stock-006",
+      "code": "DEMO-GROWTH-006",
+      "name": "成长演示股票06",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-growth-stock-007",
+      "code": "DEMO-GROWTH-007",
+      "name": "成长演示股票07",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-growth-stock-008",
+      "code": "DEMO-GROWTH-008",
+      "name": "成长演示股票08",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-growth-stock-009",
+      "code": "DEMO-GROWTH-009",
+      "name": "成长演示股票09",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-growth-stock-010",
+      "code": "DEMO-GROWTH-010",
+      "name": "成长演示股票10",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-growth-stock-011",
+      "code": "DEMO-GROWTH-011",
+      "name": "成长演示股票11",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-growth-stock-012",
+      "code": "DEMO-GROWTH-012",
+      "name": "成长演示股票12",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-growth-stock-013",
+      "code": "DEMO-GROWTH-013",
+      "name": "成长演示股票13",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-growth-stock-014",
+      "code": "DEMO-GROWTH-014",
+      "name": "成长演示股票14",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-growth-stock-015",
+      "code": "DEMO-GROWTH-015",
+      "name": "成长演示股票15",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-growth-stock-016",
+      "code": "DEMO-GROWTH-016",
+      "name": "成长演示股票16",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-growth-stock-017",
+      "code": "DEMO-GROWTH-017",
+      "name": "成长演示股票17",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-growth-stock-018",
+      "code": "DEMO-GROWTH-018",
+      "name": "成长演示股票18",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-growth-stock-019",
+      "code": "DEMO-GROWTH-019",
+      "name": "成长演示股票19",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-growth-stock-020",
+      "code": "DEMO-GROWTH-020",
+      "name": "成长演示股票20",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-growth-stock-021",
+      "code": "DEMO-GROWTH-021",
+      "name": "成长演示股票21",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-growth-stock-022",
+      "code": "DEMO-GROWTH-022",
+      "name": "成长演示股票22",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-growth-stock-023",
+      "code": "DEMO-GROWTH-023",
+      "name": "成长演示股票23",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-growth-stock-024",
+      "code": "DEMO-GROWTH-024",
+      "name": "成长演示股票24",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-growth-stock-025",
+      "code": "DEMO-GROWTH-025",
+      "name": "成长演示股票25",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-growth-stock-026",
+      "code": "DEMO-GROWTH-026",
+      "name": "成长演示股票26",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-growth-stock-027",
+      "code": "DEMO-GROWTH-027",
+      "name": "成长演示股票27",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-growth-stock-028",
+      "code": "DEMO-GROWTH-028",
+      "name": "成长演示股票28",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-growth-stock-029",
+      "code": "DEMO-GROWTH-029",
+      "name": "成长演示股票29",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-growth-stock-030",
+      "code": "DEMO-GROWTH-030",
+      "name": "成长演示股票30",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-growth-stock-031",
+      "code": "DEMO-GROWTH-031",
+      "name": "成长演示股票31",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-growth-stock-032",
+      "code": "DEMO-GROWTH-032",
+      "name": "成长演示股票32",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-growth-stock-033",
+      "code": "DEMO-GROWTH-033",
+      "name": "成长演示股票33",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-growth-stock-034",
+      "code": "DEMO-GROWTH-034",
+      "name": "成长演示股票34",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-growth-stock-035",
+      "code": "DEMO-GROWTH-035",
+      "name": "成长演示股票35",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-growth-stock-036",
+      "code": "DEMO-GROWTH-036",
+      "name": "成长演示股票36",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-growth-stock-037",
+      "code": "DEMO-GROWTH-037",
+      "name": "成长演示股票37",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-growth-stock-038",
+      "code": "DEMO-GROWTH-038",
+      "name": "成长演示股票38",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-growth-stock-039",
+      "code": "DEMO-GROWTH-039",
+      "name": "成长演示股票39",
+      "market": "DEMO"
+    },
+    {
+      "id": "demo-growth-stock-040",
+      "code": "DEMO-GROWTH-040",
+      "name": "成长演示股票40",
+      "market": "DEMO"
+    }
+  ],
+  "batches": [
+    {
+      "id": "demo-blue-2026q3",
+      "account_id": "demo-blue",
+      "name": "2026Q3 蓝筹演示",
+      "decision_date": "2026-10-29",
+      "holding_start_date": "2026-10-30",
+      "holding_end_date": null,
+      "status": "active",
+      "members": [
+        {
+          "security_id": "demo-blue-stock-001",
+          "research_decision": "watch",
+          "research_reason": "演示：本次补充研究说明，手机本地备注应仍保留。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-blue-stock-002",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-blue-stock-003",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-blue-stock-004",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-blue-stock-005",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-blue-stock-006",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-blue-stock-007",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-blue-stock-008",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-blue-stock-009",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-blue-stock-010",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-blue-stock-011",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-blue-stock-012",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-blue-stock-013",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-blue-stock-014",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-blue-stock-015",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-blue-stock-016",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-blue-stock-017",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-blue-stock-018",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-blue-stock-019",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-blue-stock-020",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-blue-stock-021",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-blue-stock-022",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-blue-stock-023",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-blue-stock-024",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-blue-stock-025",
+          "research_decision": "watch",
+          "research_reason": "演示：待进一步观察。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": false,
+          "user_decision_reason": "演示：未执行买入；不解释为SOP主动剔除。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "demo-growth-2026q3",
+      "account_id": "demo-growth",
+      "name": "2026Q3 成长演示",
+      "decision_date": "2026-10-29",
+      "holding_start_date": "2026-10-30",
+      "holding_end_date": null,
+      "status": "active",
+      "members": [
+        {
+          "security_id": "demo-growth-stock-001",
+          "research_decision": "watch",
+          "research_reason": "演示：研究列为观察，用户最终仍采用。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-growth-stock-002",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-growth-stock-003",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-growth-stock-004",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-growth-stock-005",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-growth-stock-006",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-growth-stock-007",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-growth-stock-008",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-growth-stock-009",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-growth-stock-010",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-growth-stock-011",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-growth-stock-012",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-growth-stock-013",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-growth-stock-014",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-growth-stock-015",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-growth-stock-016",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-growth-stock-017",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-growth-stock-018",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-growth-stock-019",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-growth-stock-020",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-growth-stock-021",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-growth-stock-022",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-growth-stock-023",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-growth-stock-024",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-growth-stock-025",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-growth-stock-026",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-growth-stock-027",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-growth-stock-028",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-growth-stock-029",
+          "research_decision": "keep",
+          "research_reason": "演示：满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": true,
+          "user_decision_reason": "演示：最终采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-growth-stock-030",
+          "research_decision": "remove",
+          "research_reason": "演示：不满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": false,
+          "user_decision_reason": "演示：最终不采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-growth-stock-031",
+          "research_decision": "remove",
+          "research_reason": "演示：不满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": false,
+          "user_decision_reason": "演示：最终不采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-growth-stock-032",
+          "research_decision": "remove",
+          "research_reason": "演示：不满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": false,
+          "user_decision_reason": "演示：最终不采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-growth-stock-033",
+          "research_decision": "remove",
+          "research_reason": "演示：不满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": false,
+          "user_decision_reason": "演示：最终不采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-growth-stock-034",
+          "research_decision": "remove",
+          "research_reason": "演示：不满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": false,
+          "user_decision_reason": "演示：最终不采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-growth-stock-035",
+          "research_decision": "remove",
+          "research_reason": "演示：不满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": false,
+          "user_decision_reason": "演示：最终不采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-growth-stock-036",
+          "research_decision": "remove",
+          "research_reason": "演示：不满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": false,
+          "user_decision_reason": "演示：最终不采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-growth-stock-037",
+          "research_decision": "remove",
+          "research_reason": "演示：不满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": false,
+          "user_decision_reason": "演示：最终不采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-growth-stock-038",
+          "research_decision": "remove",
+          "research_reason": "演示：不满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": false,
+          "user_decision_reason": "演示：最终不采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-growth-stock-039",
+          "research_decision": "remove",
+          "research_reason": "演示：不满足预设研究条件。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": false,
+          "user_decision_reason": "演示：最终不采用。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        },
+        {
+          "security_id": "demo-growth-stock-040",
+          "research_decision": "watch",
+          "research_reason": "演示：待进一步观察。",
+          "research_recorded_at": "2026-10-29",
+          "adopted": false,
+          "user_decision_reason": "演示：未执行买入；不解释为SOP主动剔除。",
+          "user_decided_at": "2026-10-29",
+          "source_ids": [
+            "demo-source"
+          ]
+        }
+      ]
+    }
+  ],
+  "holdings_snapshots": [
+    {
+      "id": "demo-blue-holdings-20261030",
+      "account_id": "demo-blue",
+      "as_of": "2026-10-30",
+      "basis": "user_reported",
+      "stock_ratio": 0.6,
+      "precision": "approximate",
+      "positions": [
+        {
+          "security_id": "demo-blue-stock-001",
+          "weight_ratio": 0.024999999999999998,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-blue-stock-002",
+          "weight_ratio": 0.024999999999999998,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-blue-stock-003",
+          "weight_ratio": 0.024999999999999998,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-blue-stock-004",
+          "weight_ratio": 0.024999999999999998,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-blue-stock-005",
+          "weight_ratio": 0.024999999999999998,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-blue-stock-006",
+          "weight_ratio": 0.024999999999999998,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-blue-stock-007",
+          "weight_ratio": 0.024999999999999998,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-blue-stock-008",
+          "weight_ratio": 0.024999999999999998,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-blue-stock-009",
+          "weight_ratio": 0.024999999999999998,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-blue-stock-010",
+          "weight_ratio": 0.024999999999999998,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-blue-stock-011",
+          "weight_ratio": 0.024999999999999998,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-blue-stock-012",
+          "weight_ratio": 0.024999999999999998,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-blue-stock-013",
+          "weight_ratio": 0.024999999999999998,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-blue-stock-014",
+          "weight_ratio": 0.024999999999999998,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-blue-stock-015",
+          "weight_ratio": 0.024999999999999998,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-blue-stock-016",
+          "weight_ratio": 0.024999999999999998,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-blue-stock-017",
+          "weight_ratio": 0.024999999999999998,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-blue-stock-018",
+          "weight_ratio": 0.024999999999999998,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-blue-stock-019",
+          "weight_ratio": 0.024999999999999998,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-blue-stock-020",
+          "weight_ratio": 0.024999999999999998,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-blue-stock-021",
+          "weight_ratio": 0.024999999999999998,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-blue-stock-022",
+          "weight_ratio": 0.024999999999999998,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-blue-stock-023",
+          "weight_ratio": 0.024999999999999998,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-blue-stock-024",
+          "weight_ratio": 0.024999999999999998,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        }
+      ],
+      "source_ids": [
+        "demo-source"
+      ]
+    },
+    {
+      "id": "demo-growth-holdings-20261030",
+      "account_id": "demo-growth",
+      "as_of": "2026-10-30",
+      "basis": "user_reported",
+      "stock_ratio": 0.5,
+      "precision": "approximate",
+      "positions": [
+        {
+          "security_id": "demo-growth-stock-001",
+          "weight_ratio": 0.017241379310344827,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-growth-stock-002",
+          "weight_ratio": 0.017241379310344827,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-growth-stock-003",
+          "weight_ratio": 0.017241379310344827,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-growth-stock-004",
+          "weight_ratio": 0.017241379310344827,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-growth-stock-005",
+          "weight_ratio": 0.017241379310344827,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-growth-stock-006",
+          "weight_ratio": 0.017241379310344827,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-growth-stock-007",
+          "weight_ratio": 0.017241379310344827,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-growth-stock-008",
+          "weight_ratio": 0.017241379310344827,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-growth-stock-009",
+          "weight_ratio": 0.017241379310344827,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-growth-stock-010",
+          "weight_ratio": 0.017241379310344827,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-growth-stock-011",
+          "weight_ratio": 0.017241379310344827,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-growth-stock-012",
+          "weight_ratio": 0.017241379310344827,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-growth-stock-013",
+          "weight_ratio": 0.017241379310344827,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-growth-stock-014",
+          "weight_ratio": 0.017241379310344827,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-growth-stock-015",
+          "weight_ratio": 0.017241379310344827,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-growth-stock-016",
+          "weight_ratio": 0.017241379310344827,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-growth-stock-017",
+          "weight_ratio": 0.017241379310344827,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-growth-stock-018",
+          "weight_ratio": 0.017241379310344827,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-growth-stock-019",
+          "weight_ratio": 0.017241379310344827,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-growth-stock-020",
+          "weight_ratio": 0.017241379310344827,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-growth-stock-021",
+          "weight_ratio": 0.017241379310344827,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-growth-stock-022",
+          "weight_ratio": 0.017241379310344827,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-growth-stock-023",
+          "weight_ratio": 0.017241379310344827,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-growth-stock-024",
+          "weight_ratio": 0.017241379310344827,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-growth-stock-025",
+          "weight_ratio": 0.017241379310344827,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-growth-stock-026",
+          "weight_ratio": 0.017241379310344827,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-growth-stock-027",
+          "weight_ratio": 0.017241379310344827,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-growth-stock-028",
+          "weight_ratio": 0.017241379310344827,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        },
+        {
+          "security_id": "demo-growth-stock-029",
+          "weight_ratio": 0.017241379310344827,
+          "shares": null,
+          "market_value_cny": null,
+          "precision": "approximate"
+        }
+      ],
+      "source_ids": [
+        "demo-source"
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "demo-blue-comparison",
+      "account_id": "demo-blue",
+      "batch_id": "demo-blue-2026q3",
+      "name": "蓝筹演示周线对比",
+      "grid": [
+        {
+          "date": "2026-10-30",
+          "kind": "baseline"
+        },
+        {
+          "date": "2026-11-06",
+          "kind": "week_close"
+        },
+        {
+          "date": "2026-11-13",
+          "kind": "week_close"
+        },
+        {
+          "date": "2026-11-20",
+          "kind": "week_close"
+        },
+        {
+          "date": "2026-11-27",
+          "kind": "week_close"
+        }
+      ],
+      "default_series_ids": [
+        "demo-blue-submitted",
+        "demo-blue-adopted"
+      ],
+      "series": [
+        {
+          "id": "demo-blue-submitted",
+          "name": "送筛名单等权",
+          "kind": "simulation",
+          "method": {
+            "return_basis": "account_total_return",
+            "valuation_rule": "演示值；不对应任何真实成交。正式包使用已核验代理交易规则。",
+            "initial_stock_ratio": 0.6,
+            "dividend_rule": "税前股息到账留现金",
+            "cash_rule": "虚构演示；真实包须写明现金计息规则。",
+            "fee_rule": "虚构演示；真实包须写明费用。",
+            "rebalance_rule": "初始建立后不调仓；本例无换池。",
+            "weight_rule": "建仓时股票内等权，此后自然漂移",
+            "note": "曲线为人工编制演示值，不能用作投资判断。"
+          },
+          "source_ids": [
+            "demo-source"
+          ],
+          "points": [
+            {
+              "date": "2026-10-30",
+              "nav": 1,
+              "missing_reason": null
+            },
+            {
+              "date": "2026-11-06",
+              "nav": 1.02,
+              "missing_reason": null
+            },
+            {
+              "date": "2026-11-13",
+              "nav": 1.01,
+              "missing_reason": null
+            },
+            {
+              "date": "2026-11-20",
+              "nav": 1.03,
+              "missing_reason": null
+            },
+            {
+              "date": "2026-11-27",
+              "nav": 1.0197,
+              "missing_reason": null
+            }
+          ]
+        },
+        {
+          "id": "demo-blue-adopted",
+          "name": "采用名单等权",
+          "kind": "simulation",
+          "method": {
+            "return_basis": "account_total_return",
+            "valuation_rule": "演示值；不对应任何真实成交。正式包使用已核验代理交易规则。",
+            "initial_stock_ratio": 0.6,
+            "dividend_rule": "税前股息到账留现金",
+            "cash_rule": "虚构演示；真实包须写明现金计息规则。",
+            "fee_rule": "虚构演示；真实包须写明费用。",
+            "rebalance_rule": "初始建立后不调仓；本例无换池。",
+            "weight_rule": "建仓时股票内等权，此后自然漂移",
+            "note": "曲线为人工编制演示值，不能用作投资判断。"
+          },
+          "source_ids": [
+            "demo-source"
+          ],
+          "points": [
+            {
+              "date": "2026-10-30",
+              "nav": 1,
+              "missing_reason": null
+            },
+            {
+              "date": "2026-11-06",
+              "nav": 1.025,
+              "missing_reason": null
+            },
+            {
+              "date": "2026-11-13",
+              "nav": 1.015,
+              "missing_reason": null
+            },
+            {
+              "date": "2026-11-20",
+              "nav": 1.04,
+              "missing_reason": null
+            },
+            {
+              "date": "2026-11-27",
+              "nav": 1.0296,
+              "missing_reason": null
+            }
+          ]
+        },
+        {
+          "id": "demo-blue-cash",
+          "name": "未采用份额留现金",
+          "kind": "simulation",
+          "method": {
+            "return_basis": "account_total_return",
+            "valuation_rule": "演示值；不对应任何真实成交。正式包使用已核验代理交易规则。",
+            "initial_stock_ratio": 0.576,
+            "dividend_rule": "税前股息到账留现金",
+            "cash_rule": "虚构演示；真实包须写明现金计息规则。",
+            "fee_rule": "虚构演示；真实包须写明费用。",
+            "rebalance_rule": "初始建立后不调仓；本例无换池。",
+            "weight_rule": "原送筛份额中未采用部分留现金",
+            "note": "曲线为人工编制演示值，不能用作投资判断。"
+          },
+          "source_ids": [
+            "demo-source"
+          ],
+          "points": [
+            {
+              "date": "2026-10-30",
+              "nav": 1,
+              "missing_reason": null
+            },
+            {
+              "date": "2026-11-06",
+              "nav": 1.018,
+              "missing_reason": null
+            },
+            {
+              "date": "2026-11-13",
+              "nav": 1.011,
+              "missing_reason": null
+            },
+            {
+              "date": "2026-11-20",
+              "nav": 1.027,
+              "missing_reason": null
+            },
+            {
+              "date": "2026-11-27",
+              "nav": 1.01673,
+              "missing_reason": null
+            }
+          ]
+        },
+        {
+          "id": "demo-blue-market",
+          "name": "演示全收益指数",
+          "kind": "market_index",
+          "method": {
+            "return_basis": "index_total_return",
+            "valuation_rule": "演示值；不对应任何真实成交。正式包使用已核验代理交易规则。",
+            "initial_stock_ratio": 1,
+            "dividend_rule": "指数股息再投资",
+            "cash_rule": "虚构演示；真实包须写明现金计息规则。",
+            "fee_rule": "虚构演示；真实包须写明费用。",
+            "rebalance_rule": "初始建立后不调仓；本例无换池。",
+            "weight_rule": "指数及现金",
+            "note": "曲线为人工编制演示值，不能用作投资判断。"
+          },
+          "source_ids": [
+            "demo-source"
+          ],
+          "points": [
+            {
+              "date": "2026-10-30",
+              "nav": 1,
+              "missing_reason": null
+            },
+            {
+              "date": "2026-11-06",
+              "nav": 1.03,
+              "missing_reason": null
+            },
+            {
+              "date": "2026-11-13",
+              "nav": 1.012,
+              "missing_reason": null
+            },
+            {
+              "date": "2026-11-20",
+              "nav": 1.045,
+              "missing_reason": null
+            },
+            {
+              "date": "2026-11-27",
+              "nav": null,
+              "missing_reason": "演示：指数本周尚未发布，不能沿用旧价。"
+            }
+          ]
+        },
+        {
+          "id": "demo-blue-budget",
+          "name": "同初始股票预算的指数组合",
+          "kind": "budget_index",
+          "method": {
+            "return_basis": "account_total_return",
+            "valuation_rule": "演示值；不对应任何真实成交。正式包使用已核验代理交易规则。",
+            "initial_stock_ratio": 0.6,
+            "dividend_rule": "指数股息再投资",
+            "cash_rule": "虚构演示；真实包须写明现金计息规则。",
+            "fee_rule": "虚构演示；真实包须写明费用。",
+            "rebalance_rule": "初始建立后不调仓；本例无换池。",
+            "weight_rule": "指数及现金",
+            "note": "曲线为人工编制演示值，不能用作投资判断。"
+          },
+          "source_ids": [
+            "demo-source"
+          ],
+          "points": [
+            {
+              "date": "2026-10-30",
+              "nav": 1,
+              "missing_reason": null
+            },
+            {
+              "date": "2026-11-06",
+              "nav": 1.018,
+              "missing_reason": null
+            },
+            {
+              "date": "2026-11-13",
+              "nav": 1.0072,
+              "missing_reason": null
+            },
+            {
+              "date": "2026-11-20",
+              "nav": 1.027,
+              "missing_reason": null
+            },
+            {
+              "date": "2026-11-27",
+              "nav": null,
+              "missing_reason": "演示：指数本周尚未发布，不能沿用旧价。"
+            }
+          ]
+        }
+      ],
+      "note": "第一个默认系列为比较基准，第二个为被比较系列。所有指数都是演示指数。"
+    },
+    {
+      "id": "demo-growth-comparison",
+      "account_id": "demo-growth",
+      "batch_id": "demo-growth-2026q3",
+      "name": "成长演示周线对比",
+      "grid": [
+        {
+          "date": "2026-10-30",
+          "kind": "baseline"
+        },
+        {
+          "date": "2026-11-06",
+          "kind": "week_close"
+        },
+        {
+          "date": "2026-11-13",
+          "kind": "week_close"
+        },
+        {
+          "date": "2026-11-20",
+          "kind": "week_close"
+        },
+        {
+          "date": "2026-11-27",
+          "kind": "week_close"
+        }
+      ],
+      "default_series_ids": [
+        "demo-growth-submitted",
+        "demo-growth-adopted"
+      ],
+      "series": [
+        {
+          "id": "demo-growth-submitted",
+          "name": "送筛名单等权",
+          "kind": "simulation",
+          "method": {
+            "return_basis": "account_total_return",
+            "valuation_rule": "演示值；不对应任何真实成交。正式包使用已核验代理交易规则。",
+            "initial_stock_ratio": 0.5,
+            "dividend_rule": "税前股息到账留现金",
+            "cash_rule": "虚构演示；真实包须写明现金计息规则。",
+            "fee_rule": "虚构演示；真实包须写明费用。",
+            "rebalance_rule": "初始建立后不调仓；本例无换池。",
+            "weight_rule": "建仓时股票内等权，此后自然漂移",
+            "note": "曲线为人工编制演示值，不能用作投资判断。"
+          },
+          "source_ids": [
+            "demo-source"
+          ],
+          "points": [
+            {
+              "date": "2026-10-30",
+              "nav": 1,
+              "missing_reason": null
+            },
+            {
+              "date": "2026-11-06",
+              "nav": 0.98,
+              "missing_reason": null
+            },
+            {
+              "date": "2026-11-13",
+              "nav": 1.01,
+              "missing_reason": null
+            },
+            {
+              "date": "2026-11-20",
+              "nav": 1.02,
+              "missing_reason": null
+            },
+            {
+              "date": "2026-11-27",
+              "nav": 1.0098,
+              "missing_reason": null
+            }
+          ]
+        },
+        {
+          "id": "demo-growth-adopted",
+          "name": "采用名单等权",
+          "kind": "simulation",
+          "method": {
+            "return_basis": "account_total_return",
+            "valuation_rule": "演示值；不对应任何真实成交。正式包使用已核验代理交易规则。",
+            "initial_stock_ratio": 0.5,
+            "dividend_rule": "税前股息到账留现金",
+            "cash_rule": "虚构演示；真实包须写明现金计息规则。",
+            "fee_rule": "虚构演示；真实包须写明费用。",
+            "rebalance_rule": "初始建立后不调仓；本例无换池。",
+            "weight_rule": "建仓时股票内等权，此后自然漂移",
+            "note": "曲线为人工编制演示值，不能用作投资判断。"
+          },
+          "source_ids": [
+            "demo-source"
+          ],
+          "points": [
+            {
+              "date": "2026-10-30",
+              "nav": 1,
+              "missing_reason": null
+            },
+            {
+              "date": "2026-11-06",
+              "nav": 0.99,
+              "missing_reason": null
+            },
+            {
+              "date": "2026-11-13",
+              "nav": 1.018,
+              "missing_reason": null
+            },
+            {
+              "date": "2026-11-20",
+              "nav": 1.035,
+              "missing_reason": null
+            },
+            {
+              "date": "2026-11-27",
+              "nav": 1.02465,
+              "missing_reason": null
+            }
+          ]
+        },
+        {
+          "id": "demo-growth-cash",
+          "name": "未采用份额留现金",
+          "kind": "simulation",
+          "method": {
+            "return_basis": "account_total_return",
+            "valuation_rule": "演示值；不对应任何真实成交。正式包使用已核验代理交易规则。",
+            "initial_stock_ratio": 0.3625,
+            "dividend_rule": "税前股息到账留现金",
+            "cash_rule": "虚构演示；真实包须写明现金计息规则。",
+            "fee_rule": "虚构演示；真实包须写明费用。",
+            "rebalance_rule": "初始建立后不调仓；本例无换池。",
+            "weight_rule": "原送筛份额中未采用部分留现金",
+            "note": "曲线为人工编制演示值，不能用作投资判断。"
+          },
+          "source_ids": [
+            "demo-source"
+          ],
+          "points": [
+            {
+              "date": "2026-10-30",
+              "nav": 1,
+              "missing_reason": null
+            },
+            {
+              "date": "2026-11-06",
+              "nav": 0.993,
+              "missing_reason": null
+            },
+            {
+              "date": "2026-11-13",
+              "nav": 1.012,
+              "missing_reason": null
+            },
+            {
+              "date": "2026-11-20",
+              "nav": 1.024,
+              "missing_reason": null
+            },
+            {
+              "date": "2026-11-27",
+              "nav": 1.01376,
+              "missing_reason": null
+            }
+          ]
+        },
+        {
+          "id": "demo-growth-market",
+          "name": "演示全收益指数",
+          "kind": "market_index",
+          "method": {
+            "return_basis": "index_total_return",
+            "valuation_rule": "演示值；不对应任何真实成交。正式包使用已核验代理交易规则。",
+            "initial_stock_ratio": 1,
+            "dividend_rule": "指数股息再投资",
+            "cash_rule": "虚构演示；真实包须写明现金计息规则。",
+            "fee_rule": "虚构演示；真实包须写明费用。",
+            "rebalance_rule": "初始建立后不调仓；本例无换池。",
+            "weight_rule": "指数及现金",
+            "note": "曲线为人工编制演示值，不能用作投资判断。"
+          },
+          "source_ids": [
+            "demo-source"
+          ],
+          "points": [
+            {
+              "date": "2026-10-30",
+              "nav": 1,
+              "missing_reason": null
+            },
+            {
+              "date": "2026-11-06",
+              "nav": 0.97,
+              "missing_reason": null
+            },
+            {
+              "date": "2026-11-13",
+              "nav": 1.025,
+              "missing_reason": null
+            },
+            {
+              "date": "2026-11-20",
+              "nav": 1.04,
+              "missing_reason": null
+            },
+            {
+              "date": "2026-11-27",
+              "nav": null,
+              "missing_reason": "演示：指数本周尚未发布，不能沿用旧价。"
+            }
+          ]
+        },
+        {
+          "id": "demo-growth-budget",
+          "name": "同初始股票预算的指数组合",
+          "kind": "budget_index",
+          "method": {
+            "return_basis": "account_total_return",
+            "valuation_rule": "演示值；不对应任何真实成交。正式包使用已核验代理交易规则。",
+            "initial_stock_ratio": 0.5,
+            "dividend_rule": "指数股息再投资",
+            "cash_rule": "虚构演示；真实包须写明现金计息规则。",
+            "fee_rule": "虚构演示；真实包须写明费用。",
+            "rebalance_rule": "初始建立后不调仓；本例无换池。",
+            "weight_rule": "指数及现金",
+            "note": "曲线为人工编制演示值，不能用作投资判断。"
+          },
+          "source_ids": [
+            "demo-source"
+          ],
+          "points": [
+            {
+              "date": "2026-10-30",
+              "nav": 1,
+              "missing_reason": null
+            },
+            {
+              "date": "2026-11-06",
+              "nav": 0.985,
+              "missing_reason": null
+            },
+            {
+              "date": "2026-11-13",
+              "nav": 1.0125,
+              "missing_reason": null
+            },
+            {
+              "date": "2026-11-20",
+              "nav": 1.02,
+              "missing_reason": null
+            },
+            {
+              "date": "2026-11-27",
+              "nav": null,
+              "missing_reason": "演示：指数本周尚未发布，不能沿用旧价。"
+            }
+          ]
+        }
+      ],
+      "note": "第一个默认系列为比较基准，第二个为被比较系列。所有指数都是演示指数。"
+    }
+  ]
+}

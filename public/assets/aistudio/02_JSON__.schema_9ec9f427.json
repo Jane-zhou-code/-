@@ -1,0 +1,881 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "手机回测数据包与本地备份 1.0.0",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/bundle"
+    },
+    {
+      "$ref": "#/$defs/backup"
+    }
+  ],
+  "$defs": {
+    "source": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 12000
+        },
+        "type": {
+          "enum": [
+            "user_confirmation",
+            "account_export",
+            "market_data",
+            "research_record",
+            "calculation",
+            "demo"
+          ]
+        },
+        "as_of": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 12000
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "type",
+        "as_of",
+        "url",
+        "note"
+      ],
+      "additionalProperties": false
+    },
+    "account": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 12000
+        },
+        "currency": {
+          "enum": [
+            "CNY"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "currency"
+      ],
+      "additionalProperties": false
+    },
+    "security": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "code": {
+          "type": "string",
+          "maxLength": 12000
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 12000
+        },
+        "market": {
+          "enum": [
+            "CN_SH",
+            "CN_SZ",
+            "CN_BJ",
+            "DEMO"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "code",
+        "name",
+        "market"
+      ],
+      "additionalProperties": false
+    },
+    "member": {
+      "type": "object",
+      "properties": {
+        "security_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "research_decision": {
+          "enum": [
+            "keep",
+            "remove",
+            "watch",
+            "unknown"
+          ]
+        },
+        "research_reason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 12000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "research_recorded_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "adopted": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "user_decision_reason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 12000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "user_decided_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,119}$"
+          },
+          "minItems": 0,
+          "maxItems": 5000
+        }
+      },
+      "required": [
+        "security_id",
+        "research_decision",
+        "research_reason",
+        "research_recorded_at",
+        "adopted",
+        "user_decision_reason",
+        "user_decided_at",
+        "source_ids"
+      ],
+      "additionalProperties": false
+    },
+    "batch": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "account_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 12000
+        },
+        "decision_date": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "holding_start_date": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "holding_end_date": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "active",
+            "closed"
+          ]
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/member"
+          },
+          "minItems": 1,
+          "maxItems": 5000
+        }
+      },
+      "required": [
+        "id",
+        "account_id",
+        "name",
+        "decision_date",
+        "holding_start_date",
+        "holding_end_date",
+        "status",
+        "members"
+      ],
+      "additionalProperties": false
+    },
+    "position": {
+      "type": "object",
+      "properties": {
+        "security_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "weight_ratio": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "shares": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "market_value_cny": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "precision": {
+          "enum": [
+            "exact",
+            "approximate",
+            "unknown"
+          ]
+        }
+      },
+      "required": [
+        "security_id",
+        "weight_ratio",
+        "shares",
+        "market_value_cny",
+        "precision"
+      ],
+      "additionalProperties": false
+    },
+    "holdings": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "account_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "as_of": {
+          "type": "string",
+          "format": "date"
+        },
+        "basis": {
+          "enum": [
+            "user_reported",
+            "account_export"
+          ]
+        },
+        "stock_ratio": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "precision": {
+          "enum": [
+            "exact",
+            "approximate",
+            "unknown"
+          ]
+        },
+        "positions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/position"
+          },
+          "minItems": 0,
+          "maxItems": 5000
+        },
+        "source_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,119}$"
+          },
+          "minItems": 0,
+          "maxItems": 5000
+        }
+      },
+      "required": [
+        "id",
+        "account_id",
+        "as_of",
+        "basis",
+        "stock_ratio",
+        "precision",
+        "positions",
+        "source_ids"
+      ],
+      "additionalProperties": false
+    },
+    "grid_point": {
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "kind": {
+          "enum": [
+            "baseline",
+            "week_close",
+            "partial_week"
+          ]
+        }
+      },
+      "required": [
+        "date",
+        "kind"
+      ],
+      "additionalProperties": false
+    },
+    "point": {
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "nav": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "missing_reason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 12000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "date",
+        "nav",
+        "missing_reason"
+      ],
+      "additionalProperties": false
+    },
+    "method": {
+      "type": "object",
+      "properties": {
+        "return_basis": {
+          "enum": [
+            "account_total_return",
+            "index_total_return",
+            "index_price_return"
+          ]
+        },
+        "valuation_rule": {
+          "type": "string",
+          "maxLength": 12000
+        },
+        "initial_stock_ratio": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dividend_rule": {
+          "type": "string",
+          "maxLength": 12000
+        },
+        "cash_rule": {
+          "type": "string",
+          "maxLength": 12000
+        },
+        "fee_rule": {
+          "type": "string",
+          "maxLength": 12000
+        },
+        "rebalance_rule": {
+          "type": "string",
+          "maxLength": 12000
+        },
+        "weight_rule": {
+          "type": "string",
+          "maxLength": 12000
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 12000
+        }
+      },
+      "required": [
+        "return_basis",
+        "valuation_rule",
+        "initial_stock_ratio",
+        "dividend_rule",
+        "cash_rule",
+        "fee_rule",
+        "rebalance_rule",
+        "weight_rule",
+        "note"
+      ],
+      "additionalProperties": false
+    },
+    "series": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 12000
+        },
+        "kind": {
+          "enum": [
+            "simulation",
+            "actual",
+            "market_index",
+            "budget_index"
+          ]
+        },
+        "method": {
+          "$ref": "#/$defs/method"
+        },
+        "source_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,119}$"
+          },
+          "minItems": 0,
+          "maxItems": 5000
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point"
+          },
+          "minItems": 1,
+          "maxItems": 3000
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "method",
+        "source_ids",
+        "points"
+      ],
+      "additionalProperties": false
+    },
+    "comparison": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "account_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "batch_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,119}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 12000
+        },
+        "grid": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/grid_point"
+          },
+          "minItems": 1,
+          "maxItems": 3000
+        },
+        "default_series_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,119}$"
+          },
+          "minItems": 2,
+          "maxItems": 3
+        },
+        "series": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/series"
+          },
+          "minItems": 2,
+          "maxItems": 20
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 12000
+        }
+      },
+      "required": [
+        "id",
+        "account_id",
+        "batch_id",
+        "name",
+        "grid",
+        "default_series_ids",
+        "series",
+        "note"
+      ],
+      "additionalProperties": false
+    },
+    "bundle": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "jane_backtest_bundle"
+        },
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "dataset_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "bundle_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "mode": {
+          "const": "full_snapshot"
+        },
+        "data_kind": {
+          "enum": [
+            "demo",
+            "personal"
+          ]
+        },
+        "generated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "market_timezone": {
+          "const": "Asia/Shanghai"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 12000
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          },
+          "minItems": 1,
+          "maxItems": 1000
+        },
+        "accounts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/account"
+          },
+          "minItems": 1,
+          "maxItems": 20
+        },
+        "securities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/security"
+          },
+          "minItems": 1,
+          "maxItems": 5000
+        },
+        "batches": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/batch"
+          },
+          "minItems": 1,
+          "maxItems": 1000
+        },
+        "holdings_snapshots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/holdings"
+          },
+          "minItems": 0,
+          "maxItems": 1000
+        },
+        "comparisons": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/comparison"
+          },
+          "minItems": 1,
+          "maxItems": 1000
+        }
+      },
+      "required": [
+        "format",
+        "schema_version",
+        "dataset_id",
+        "bundle_id",
+        "revision",
+        "mode",
+        "data_kind",
+        "generated_at",
+        "market_timezone",
+        "description",
+        "sources",
+        "accounts",
+        "securities",
+        "batches",
+        "holdings_snapshots",
+        "comparisons"
+      ],
+      "additionalProperties": false
+    },
+    "local_note": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "dataset_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "account_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "batch_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,119}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "security_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,119}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "kind": {
+          "enum": [
+            "supplement",
+            "decision"
+          ]
+        },
+        "decision": {
+          "enum": [
+            "adopt",
+            "exclude",
+            "undecided",
+            null
+          ]
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 12000
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "dataset_id",
+        "account_id",
+        "batch_id",
+        "security_id",
+        "kind",
+        "decision",
+        "text",
+        "created_at",
+        "updated_at"
+      ],
+      "additionalProperties": false
+    },
+    "backup": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "jane_backtest_backup"
+        },
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "exported_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "bundle": {
+          "$ref": "#/$defs/bundle"
+        },
+        "local_notes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/local_note"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        }
+      },
+      "required": [
+        "format",
+        "schema_version",
+        "exported_at",
+        "bundle",
+        "local_notes"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
