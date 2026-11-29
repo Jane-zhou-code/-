@@ -35,9 +35,31 @@ const RETURN_BASIS_LABELS: Record<string, string> = {
 const SERIES_KIND_LABELS: Record<string, string> = {
   simulation: '模拟组合',
   actual: '实际账户',
-  market_index: '原始指数',
-  budget_index: '同预算指数组合',
+  market_index: '满仓指数',
+  budget_index: '指数＋现金',
 };
+
+// Display aliases only: preserve imported values, identifiers, methods and backups.
+function withReadableIndexNames(comparison: ComparisonItem): ComparisonItem {
+  return {
+    ...comparison,
+    series: comparison.series.map((series) => {
+      if (series.kind === 'market_index') {
+        return { ...series, name: `${series.name.replace(/^(沪深300|中证500)全收益(?:指数)?$/, '$1').trim()}（满仓）` };
+      }
+      if (series.kind !== 'budget_index') return series;
+      // Require a unique index sharing a source; never infer it from the account name.
+      const matches = comparison.series.filter((candidate) =>
+        candidate.kind === 'market_index' &&
+        candidate.source_ids.some((id) => series.source_ids.includes(id))
+      );
+      const indexName = matches.length === 1
+        ? matches[0].name.replace(/^(沪深300|中证500)全收益(?:指数)?$/, '$1').trim()
+        : '指数';
+      return { ...series, name: `同仓位买${indexName}` };
+    }),
+  };
+}
 
 export const CompareView: React.FC<CompareViewProps> = ({
   bundle,
@@ -54,10 +76,11 @@ export const CompareView: React.FC<CompareViewProps> = ({
   );
 
   const activeComparison: ComparisonItem | undefined = useMemo(
-    () =>
-      accountComparisons.find((c) => c.id === selectedComparisonId) ??
-      accountComparisons[0] ??
-      bundle.comparisons[0],
+    () => {
+      const comparison = accountComparisons.find((c) => c.id === selectedComparisonId) ??
+        accountComparisons[0] ?? bundle.comparisons[0];
+      return comparison ? withReadableIndexNames(comparison) : undefined;
+    },
     [accountComparisons, selectedComparisonId, bundle.comparisons]
   );
 
@@ -511,7 +534,7 @@ export const CompareView: React.FC<CompareViewProps> = ({
                   >
                     {activeComparison.series.map((s) => (
                       <option key={s.id} value={s.id}>
-                        {s.name}（{SERIES_KIND_LABELS[s.kind] ?? s.kind}）
+                        {s.name}{s.kind !== 'market_index' && `（${SERIES_KIND_LABELS[s.kind] ?? s.kind}）`}
                       </option>
                     ))}
                   </select>
@@ -529,7 +552,7 @@ export const CompareView: React.FC<CompareViewProps> = ({
                   >
                     {activeComparison.series.map((s) => (
                       <option key={s.id} value={s.id}>
-                        {s.name}（{SERIES_KIND_LABELS[s.kind] ?? s.kind}）
+                        {s.name}{s.kind !== 'market_index' && `（${SERIES_KIND_LABELS[s.kind] ?? s.kind}）`}
                       </option>
                     ))}
                   </select>

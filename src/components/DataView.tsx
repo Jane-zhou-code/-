@@ -109,6 +109,16 @@ export const DataView: React.FC<DataViewProps> = ({
           </div>
         </section>
 
+        <section aria-label="策略名称说明" className="min-w-0 space-y-3 break-words rounded-2xl border border-[#E5E8EE] bg-white p-4 text-xs leading-relaxed text-[#4B5563] sm:p-5">
+          <h2 className="text-base font-semibold text-[#111827]">策略名称怎么读</h2>
+          <p><strong>同仓位买指数：</strong>按股票策略相同的初始股票仓位模拟买指数，其余留现金。例如初始股票仓位为60%，就是60%跟随指数、40%留现金。后续仓位按各自规则变化，并非每天都保持相同仓位。</p>
+          <p><strong>指数（满仓）：</strong>直接展示指数本身的涨跌，不另配现金。它与带现金的组合之间的差异，也包含仓位影响。</p>
+          <p><strong>指数名称：</strong>“沪深300”和“中证500”是两个不同的指数，都不是上证指数（通常说的“沪指”）。按钮使用简称；是否含分红，以“计算口径与资料来源”的收益口径为准。全收益指数包含分红再投资，价格指数不包含。</p>
+          <p><strong>比较基准：</strong>你选来作对照的那条曲线，可以是股票组合、同仓位指数组合或满仓指数。“对比对象 减 比较基准”得到两条曲线的收益差，单位是百分点。</p>
+          <p><strong>未采用份额留现金：</strong>未采用股票原本分到的资金留作现金；采用股票保留原始份额，不把这笔现金分给它们。它与“采用名单等权”的区别，是筛掉股票后是否把资金重新分配给留下的股票。</p>
+          <p className="text-[#6B7280]">简称只为方便阅读。每条曲线的初始仓位、现金收益、费用和调仓规则，可在第一页展开“计算口径与资料来源”查看。</p>
+        </section>
+
         {/* Dataset Switcher (Personal vs Demo strictly isolated) */}
         <section className="space-y-3 rounded-2xl border border-[#E5E8EE] bg-white p-4 sm:p-5">
           <div className="flex items-center justify-between gap-2">
